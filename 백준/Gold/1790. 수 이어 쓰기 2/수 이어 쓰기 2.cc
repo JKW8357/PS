@@ -11,18 +11,15 @@ int main() {
     ll n, k;
     cin >> n >> k;
    
-    ll tmp = 9, digit = 1, num = 1, len = 0;
+    ll tmp = 9, digit = 1, num = 1;
     while (k > tmp * digit) {
         n -= tmp;
-        k -= tmp * digit;
-        len += (9 * (ll)pow(10, digit - 1) - tmp) * digit;
+        k -= tmp * digit++;
         tmp *= 10;
         num *= 10;
-        digit++;
     }
 
-    len += n * digit;
-    if (len < k) {
+    if (n * digit < k) {
         cout << -1 << '\n';
         return 0;
     }

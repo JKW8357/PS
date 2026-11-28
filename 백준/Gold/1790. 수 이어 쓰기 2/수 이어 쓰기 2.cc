@@ -26,7 +26,7 @@ int main() {
 
     num += (k - 1) / digit;
     string ans = to_string(num);
-    cout << ans[(k + digit - 1) % digit] << '\n';
+    cout << ans[(k - 1) % digit] << '\n';
 
     return 0;
 }

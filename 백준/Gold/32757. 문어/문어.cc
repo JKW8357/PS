@@ -11,7 +11,7 @@ int main() {
 
     int ans = 0;
     if (n > k) {
-        if (n % 2) ans = k % 2 ? n - 1 : n;
+        if (n % 2 && k % 2) ans = n - 1;
         else ans = n;
     }
 

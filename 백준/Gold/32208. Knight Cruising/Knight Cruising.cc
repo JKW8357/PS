@@ -8,9 +8,9 @@ int main() {
 
     int n; cin >> n;
     while (n--) {
-        int a, b, c;
+        long long a, b, c;
         cin >> a >> b >> c;
-        cout << ((a % 2 + b % 2 + c % 2) % 2 ? "NO\n" : "YES\n");
+        cout << ((a + b + c) % 2 ? "NO\n" : "YES\n");
     }
 
     return 0;

@@ -2,8 +2,7 @@
 using namespace std;
 
 string gears[5];
-bool spinned[5];
-int direction[5];
+bool vis[5];
 
 void spin(int num, int dir) {
     string tmp = gears[num];
@@ -12,26 +11,12 @@ void spin(int num, int dir) {
 }
 
 void spread(int cur, int dir) {
-    fill(spinned, spinned + 5, false);
-    fill(direction, direction + 5, 0);
+    if (cur < 1 || cur > 4 || vis[cur]) return;
+    vis[cur] = true;
 
-    spinned[cur] = true;
-    direction[cur] = dir;
-
-    for (int l = cur - 1; l >= 1; l--) {
-        if (gears[l][2] == gears[l + 1][6]) break;
-        spinned[l] = true;
-        direction[l] = -direction[l + 1];
-    }
-    
-    for (int r = cur + 1; r <= 4; r++) {
-        if (gears[r][6] == gears[r - 1][2]) break;
-        spinned[r] = true;
-        direction[r] = -direction[r - 1];
-    }
-
-    for (int i = 1; i <= 4; i++)
-        if (spinned[i]) spin(i, direction[i]);
+    if (cur > 1 && gears[cur][6] != gears[cur - 1][2]) spread(cur - 1, -dir);
+    if (cur < 4 && gears[cur][2] != gears[cur + 1][6]) spread(cur + 1, -dir);
+    spin(cur, dir);
 }
 
 int main() {
@@ -45,6 +30,7 @@ int main() {
     while (k--) {
         int num, dir;
         cin >> num >> dir;
+        for (int i = 1; i <= 4; i++) vis[i] = false;
         spread(num, dir);
     }
 

@@ -47,9 +47,9 @@ int main() {
 
     adj.resize(t, matrix(n, vector<ll>(n, 0)));
     for (int i = 0; i < t; i++) {
-        ll m; cin >> m;
+        int m; cin >> m;
         while (m--) {
-            ll a, b, c;
+            int a, b, c;
             cin >> a >> b >> c;
             a--; b--;
             adj[i][a][b] = c;

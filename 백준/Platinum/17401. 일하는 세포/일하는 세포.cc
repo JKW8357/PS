@@ -12,29 +12,31 @@ matrix operator * (const matrix& m1, const matrix& m2) {
     int l = (int)m1[0].size();
     int m = (int)m2[0].size();
 
-    matrix result(n, vector<ll>(m, 0));
+    matrix res(n, vector<ll>(m, 0));
     for (int i = 0; i < n; i++)
         for (int j = 0; j < m; j++)
             for (int k = 0; k < l; k++)
-                result[i][j] = (result[i][j] + m1[i][k] * m2[k][j]) % MOD;
+                res[i][j] = (res[i][j] + m1[i][k] * m2[k][j]) % MOD;
 
-    return result;
+    return res;
 }
 
-matrix power(matrix& m, ll n) {
-    matrix result(m.size(), vector<ll>(m.size(), 0));
-    for (int i = 0; i < (int)m.size(); i++) result[i][i] = 1;
+matrix power(const matrix& m, ll p) {
+    int n = (int)m.size();
+    matrix tmp(m);
+    matrix res(n, vector<ll>(n, 0));
+    for (int i = 0; i < n; i++) res[i][i] = 1;
 
-    while (n) {
-        if (n % 2) {
-            result = result * m;
-            n -= 1;
+    while (p) {
+        if (p % 2) {
+            res = res * tmp;
+            p -= 1;
         }
-        m = m * m;
-        n /= 2;
+        tmp = tmp * tmp;
+        p /= 2;
     }
 
-    return result;
+    return res;
 }
 
 int main() {

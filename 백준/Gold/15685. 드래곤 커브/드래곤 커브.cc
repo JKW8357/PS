@@ -1,20 +1,21 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int x, y, d, g;
 const int MX = 100;
 bool board[MX + 5][MX + 5];
 int dx[4] = { 0, -1, 0, 1 };
 int dy[4] = { 1, 0, -1, 0 };
 vector<int> dirs;
 
-void makeDirs(int d, int g) {
+void makeDirs(int g, bool clockwise) {
     if (g == 0) {
         dirs.push_back(d);
         return;
     }
-    makeDirs(d, g - 1);
-    for (int i = (int)dirs.size() - 1; i >= 0; i--)
-        dirs.push_back((dirs[i] + 1) % 4);
+    makeDirs(g - 1, true);
+    d = (d + (clockwise ? 1 : 3)) % 4;
+    makeDirs(g - 1, false);
 }
 
 void draw(int x, int y) {
@@ -30,7 +31,7 @@ int countSquares() {
     int res = 0;
     for (int i = 0; i < MX; i++)
         for (int j = 0; j < MX; j++)
-            if (board[i][j] && board[i + 1][j] && 
+            if (board[i][j] && board[i + 1][j] &&
                 board[i][j + 1] && board[i + 1][j + 1]) res++;
     return res;
 }
@@ -42,10 +43,9 @@ int main() {
 
     int n; cin >> n;
     while (n--) {
-        int x, y, d, g;
         cin >> x >> y >> d >> g;
         dirs.clear();
-        makeDirs(d, g);
+        makeDirs(g, true);
         swap(x, y);
         draw(x, y);
     }

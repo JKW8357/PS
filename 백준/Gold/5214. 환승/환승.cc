@@ -34,11 +34,11 @@ int main() {
 	cin >> n >> k >> m;
 	adj.assign(n + m + 1, vector<pii>());
 
-	for (int i = 1; i <= m; i++) {
+	for (int v = n + 1; v <= n + m; v++) {
 		for (int j = 0; j < k; j++) {
-			int num; cin >> num;
-			adj[num].push_back({ 0, n + i });
-			adj[n + i].push_back({ 1, num });
+			int u; cin >> u;
+			adj[u].push_back({ 0, v });
+			adj[v].push_back({ 1, u });
 		}
 	}
 

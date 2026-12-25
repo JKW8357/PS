@@ -2,28 +2,18 @@
 using namespace std;
 
 const int MOD = 10007;
+const int MX = 52;
+int dp[MX + 5][MX + 5];
 
-int fact(int n) {
-    int res = 1;
-    for (int i = 2; i <= n; i++) res = res * i % MOD;
-    return res;
-}
-
-int power(int a, int b) {
-    int res = 1;
-    while (b) {
-        if (b % 2) res = res * a % MOD;
-        a = a * a % MOD;
-        b /= 2;
+int bino(int n, int k) {
+    for (int i = 0; i <= n; i++) {
+        for (int j = 0; j <= min(i, k); j++) {
+            if (dp[i][j] != 0) continue;
+            if (j == 0 || j == i) dp[i][j] = 1;
+            else dp[i][j] = (dp[i - 1][j - 1] + dp[i - 1][j]) % MOD;
+        }
     }
-    return res;
-}
-
-int comb(int n, int r) {
-    int res = fact(n);
-    res = res * power(fact(r), MOD - 2) % MOD;
-    res = res * power(fact(n - r), MOD - 2) % MOD;
-    return res;
+    return dp[n][k];
 }
 
 int main() {
@@ -34,7 +24,7 @@ int main() {
     int n; cin >> n;
     int ans = 0;
     for (int i = 1; i <= 13 && n - 4 * i >= 0; i++) {
-        int term = comb(13, i) * comb(52 - 4 * i, n - 4 * i) % MOD;
+        int term = bino(13, i) * bino(52 - 4 * i, n - 4 * i) % MOD;
         if (i % 2) ans = (ans + term) % MOD;
         else ans = (ans - term + MOD) % MOD;
     }

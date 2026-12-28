@@ -1,36 +1,39 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-vector<pair<int, int>> lines;
+using ll = long long;
+using pll = pair<ll, ll>;
+
+vector<pll> lines;
 
 int main() {
-	ios::sync_with_stdio(false);
-	cin.tie(NULL);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
 
-	int n;
-	cin >> n;
+    int n; cin >> n;
+    for (int i = 0; i < n; i++) {
+        ll st, en;
+        cin >> st >> en;
+        lines.push_back({ st, en });
+    }
 
-	while (n--) {
-		int a, b;
-		cin >> a >> b;
-		lines.push_back({ a, b });
-	}
+    sort(lines.begin(), lines.end());
 
-	sort(lines.begin(), lines.end());
+    ll total = 0;
+    auto& [s, e] = lines[0];
+    for (int i = 1; i < (int)lines.size(); i++) {
+        auto& [curS, curE] = lines[i];
+        if (curS <= e) e = max(e, curE);
+        else {
+            total += (e - s);
+            s = curS;
+            e = curE;
+        }
+    }
 
-	int total = 0;
-	int st, en;
-	tie(st, en) = lines[0];
+    total += (e - s);
+    cout << total << '\n';
 
-	for (auto curLine : lines) {
-		if (curLine.first <= en) en = max(en, curLine.second);
-		else {
-			total += en - st;
-			tie(st, en) = curLine;
-		}
-	}
-
-	total += en - st;
-	cout << total << '\n';
-	return 0;
+    return 0;
 }

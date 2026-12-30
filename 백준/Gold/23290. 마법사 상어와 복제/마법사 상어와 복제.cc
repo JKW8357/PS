@@ -4,9 +4,9 @@ using namespace std;
 using pii = pair<int, int>;
 
 pii shark;
-vector<vector<vector<int>>> fishes(4, vector<vector<int>>(4));
-vector<vector<int>> sharkDir(64, vector<int>(3, 0));
-vector<vector<int>> smell(4, vector<int>(4, 0));
+int fishes[4][4][8];
+int sharkDir[64][3];
+int smell[4][4];
 int dx[8] = { 0, -1, -1, -1, 0, 1, 1, 1 };
 int dy[8] = { -1, -1, 0, 1, 1, 1, 0, -1 };
 
@@ -22,15 +22,17 @@ void makeSharkDir() {
 }
 
 void moveFishes() {
-    vector<vector<vector<int>>> newFishes(4, vector<vector<int>>(4));
+    int nxt[4][4][8] = {};
 
     for (int x = 0; x < 4; x++) {
         for (int y = 0; y < 4; y++) {
-            for (int d : fishes[x][y]) {
+            for (int d = 0; d < 8; d++) {
+                int cnt = fishes[x][y][d];
+                if (cnt == 0) continue;
                 bool moved = false;
 
-                for (int dir = 0; dir < 8; dir++) {
-                    int nd = (d - dir + 8) % 8;
+                for (int i = 0; i < 8; i++) {
+                    int nd = (d - i + 8) % 8;
                     int nx = x + dx[nd];
                     int ny = y + dy[nd];
 
@@ -38,63 +40,66 @@ void moveFishes() {
                     if (shark == pii{ nx, ny }) continue;
                     if (smell[nx][ny] > 0) continue;
 
-                    newFishes[nx][ny].push_back(nd);
+                    nxt[nx][ny][nd] += cnt;
                     moved = true;
                     break;
                 }
 
-                if (!moved) newFishes[x][y].push_back(d);
+                if (!moved) nxt[x][y][d] += cnt;
             }
         }
     }
 
-    fishes = move(newFishes);
+    for (int x = 0; x < 4; x++)
+        for (int y = 0; y < 4; y++)
+            for (int d = 0; d < 8; d++)
+                fishes[x][y][d] = nxt[x][y][d];
 }
 
 void moveShark() {
-    auto& [sx, sy] = shark;
     int mxCnt = -1;
-
-    pii newShark(shark);
-    vector<vector<vector<int>>> newFishes(fishes);
-    vector<vector<int>> newSmell(smell);
+    int bestRoute = -1;
 
     for (int route = 0; route < 64; route++) {
-        int cnt = 0;
-        int nx = sx;
-        int ny = sy;
-
-        vector<vector<vector<int>>> tmpFishes(fishes);
-        vector<vector<int>> tmpSmell(smell);
-
+        auto [nx, ny] = shark;
+        bool vis[4][4] = {};
+        int totalCnt = 0;
         bool impossible = false;
+
         for (int step = 0; step < 3; step++) {
-            int dir = sharkDir[route][step];
-            nx += dx[dir];
-            ny += dy[dir];
+            int nd = sharkDir[route][step];
+            nx += dx[nd];
+            ny += dy[nd];
 
             if (nx < 0 || nx >= 4 || ny < 0 || ny >= 4) {
                 impossible = true;
                 break;
             }
 
-            if ((int)tmpFishes[nx][ny].size() > 0) {
-                cnt += (int)tmpFishes[nx][ny].size();
-                tmpFishes[nx][ny].clear();
-                tmpSmell[nx][ny] = 3;
+            if (!vis[nx][ny]) {
+                int cnt = accumulate(fishes[nx][ny], fishes[nx][ny] + 8, 0);
+                totalCnt += cnt;
+                vis[nx][ny] = true;
             }
         }
 
-        if (impossible || mxCnt >= cnt) continue;
-        mxCnt = max(mxCnt, cnt);
-        newShark = { nx, ny };
-        newFishes = move(tmpFishes);
-        newSmell = move(tmpSmell);
+        if (impossible || mxCnt >= totalCnt) continue;
+        mxCnt = max(mxCnt, totalCnt);
+        bestRoute = route;
     }
 
-    shark = move(newShark);
-    fishes = move(newFishes);
-    smell = move(newSmell);
+    auto& [sx, sy] = shark;
+    for (int step = 0; step < 3; step++) {
+        int nd = sharkDir[bestRoute][step];
+        sx += dx[nd];
+        sy += dy[nd];
+
+        for (int d = 0; d < 8; d++) {
+            if (fishes[sx][sy][d] == 0) continue;
+            fishes[sx][sy][d] = 0;
+            smell[sx][sy] = 3;
+        }
+    }
 }
 
 void fade() {
@@ -115,7 +120,7 @@ int main() {
         int fx, fy, d;
         cin >> fx >> fy >> d;
         fx--; fy--; d--;
-        fishes[fx][fy].push_back(d);
+        fishes[fx][fy][d]++;
     }
 
     int sx, sy;
@@ -125,20 +130,27 @@ int main() {
 
     makeSharkDir();
     while (s--) {
-        vector<vector<vector<int>>> duplicated(fishes);
+        int duplicated[4][4][8];
+        for (int x = 0; x < 4; x++)
+            for (int y = 0; y < 4; y++)
+                for (int d = 0; d < 8; d++)
+                    duplicated[x][y][d] = fishes[x][y][d];
+
         moveFishes();
         moveShark();
         fade();
+
         for (int x = 0; x < 4; x++)
             for (int y = 0; y < 4; y++)
-                for (int d : duplicated[x][y])
-                    fishes[x][y].push_back(d);
+                for (int d = 0; d < 8; d++)
+                    fishes[x][y][d] += duplicated[x][y][d];
     }
     
     int ans = 0;
     for (int x = 0; x < 4; x++)
         for (int y = 0; y < 4; y++)
-            ans += (int)fishes[x][y].size();
+            for (int d = 0; d < 8; d++)
+                ans += fishes[x][y][d];
 
     cout << ans << '\n';
     return 0;

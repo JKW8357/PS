@@ -4,12 +4,13 @@ using namespace std;
 using tup = tuple<int, int, int>;
 
 int h, w;
+int sx, sy, ex, ey;
 const int INF = (int)1e9;
 int dx[8] = { -1, 0, 1, 1, 1, 0, -1, -1 };
 int dy[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
 vector<string> board;
 
-int dijkstra(int sx, int sy, int ex, int ey) {
+int dijkstra() {
 	priority_queue<tup, vector<tup>, greater<tup>> pq;
 	vector<vector<int>> dis(h, vector<int>(w, INF));
 	dis[sx][sy] = 0;
@@ -45,7 +46,6 @@ int main() {
 	board.assign(h, string());
 	for (int i = 0; i < h; i++) cin >> board[i];
 
-	int sx, sy, ex, ey;
 	for (int i = 0; i < h; i++) {
 		for (int j = 0; j < w; j++) {
 			if (board[i][j] == 'K') { sx = i; sy = j; }
@@ -53,8 +53,8 @@ int main() {
 		}
 	}
 
-	int ans = dijkstra(sx, sy, ex, ey);
-	cout << ans << '\n';	
+	int ans = dijkstra();
+	cout << ans << '\n';
 
 	return 0;
 }

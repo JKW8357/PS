@@ -10,15 +10,16 @@ int dx[8] = { -1, 0, 1, 1, 1, 0, -1, -1 };
 int dy[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
 vector<string> board;
 
-int dijkstra() {
-	priority_queue<tup, vector<tup>, greater<tup>> pq;
+int bfs01() {
+	deque<tup> dq;
 	vector<vector<int>> dis(h, vector<int>(w, INF));
+	dq.push_front({ 0, sx, sy });
 	dis[sx][sy] = 0;
-	pq.push({ dis[sx][sy], sx, sy });
 
-	while (!pq.empty()) {
-		auto [cw, cx, cy] = pq.top(); pq.pop();
-		if (dis[cx][cy] != cw) continue;
+	while (!dq.empty()) {
+		auto [cw, cx, cy] = dq.front(); dq.pop_front();
+		if (cw != dis[cx][cy]) continue;
+
 		for (int dir = 0; dir < 8; dir++) {
 			int nx = cx + dx[dir];
 			int ny = cy + dy[dir];
@@ -28,10 +29,11 @@ int dijkstra() {
             
             int cost = (int)(dy[dir] != 1);
 			int nw = dis[cx][cy] + cost;
-			if (dis[nx][ny] > nw) {
-				dis[nx][ny] = nw;
-				pq.push({ dis[nx][ny], nx, ny });
-			}
+			if (dis[nx][ny] <= nw) continue;
+
+			dis[nx][ny] = nw;
+			if (cost == 0) dq.push_front({ nw, nx, ny });
+			else dq.push_back({ nw, nx, ny });
 		}
 	}
 
@@ -45,7 +47,7 @@ int main() {
 
 	cin >> h >> w;
 	board.assign(h, string());
-    
+
 	for (int i = 0; i < h; i++) cin >> board[i];
 	for (int i = 0; i < h; i++) {
 		for (int j = 0; j < w; j++) {
@@ -54,8 +56,8 @@ int main() {
 		}
 	}
 
-	int ans = dijkstra();
-	cout << ans << '\n';
+	int ans = bfs01();
+	cout << ans << '\n';	
 
 	return 0;
 }

@@ -34,7 +34,7 @@ int bfs01() {
 		}
 	}
 
-	return dis[n - 1][m - 1] != INF ? dis[n - 1][m - 1] : -1;
+	return dis[n - 1][m - 1];
 }
 
 int main() {

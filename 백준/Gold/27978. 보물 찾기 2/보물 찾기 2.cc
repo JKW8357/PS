@@ -2,24 +2,23 @@
 using namespace std;
 
 using tup = tuple<int, int, int>;
+const int INF = (int)1e9;
 
 int h, w;
 int sx, sy, ex, ey;
-const int INF = (int)1e9;
+vector<string> board;
 int dx[8] = { -1, 0, 1, 1, 1, 0, -1, -1 };
 int dy[8] = { 1, 1, 1, 0, -1, -1, -1, 0 };
-vector<string> board;
 
-int bfs01() {
-	deque<tup> dq;
+int dijkstra() {
+	priority_queue<tup, vector<tup>, greater<tup>> pq;
 	vector<vector<int>> dis(h, vector<int>(w, INF));
-	dq.push_front({ 0, sx, sy });
 	dis[sx][sy] = 0;
+	pq.push({ dis[sx][sy], sx, sy });
 
-	while (!dq.empty()) {
-		auto [cw, cx, cy] = dq.front(); dq.pop_front();
+	while (!pq.empty()) {
+		auto [cw, cx, cy] = pq.top(); pq.pop();
 		if (dis[cx][cy] != cw) continue;
-
 		for (int dir = 0; dir < 8; dir++) {
 			int nx = cx + dx[dir];
 			int ny = cy + dy[dir];
@@ -29,11 +28,10 @@ int bfs01() {
             
             int cost = (int)(dy[dir] != 1);
 			int nw = dis[cx][cy] + cost;
-			if (dis[nx][ny] <= nw) continue;
-
-			dis[nx][ny] = nw;
-			if (cost == 0) dq.push_front({ nw, nx, ny });
-			else dq.push_back({ nw, nx, ny });
+			if (dis[nx][ny] > nw) {
+				dis[nx][ny] = nw;
+				pq.push({ dis[nx][ny], nx, ny });
+			}
 		}
 	}
 
@@ -47,7 +45,7 @@ int main() {
 
 	cin >> h >> w;
 	board.assign(h, string());
-
+    
 	for (int i = 0; i < h; i++) cin >> board[i];
 	for (int i = 0; i < h; i++) {
 		for (int j = 0; j < w; j++) {
@@ -56,8 +54,8 @@ int main() {
 		}
 	}
 
-	int ans = bfs01();
-	cout << ans << '\n';	
+	int ans = dijkstra();
+	cout << ans << '\n';
 
 	return 0;
 }

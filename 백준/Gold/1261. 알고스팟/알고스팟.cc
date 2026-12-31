@@ -2,12 +2,12 @@
 using namespace std;
 
 using tup = tuple<int, int, int>;
+const int INF = (int)1e9;
 
 int n, m;
-const int INF = (int)1e9;
+vector<string> board;
 int dx[4] = { 0, 1, 0, -1 };
 int dy[4] = { 1, 0, -1, 0 };
-vector<string> board;
 
 int bfs01() {
 	deque<tup> dq;
@@ -17,7 +17,7 @@ int bfs01() {
 
 	while (!dq.empty()) {
 		auto [cw, cx, cy] = dq.front(); dq.pop_front();
-		if (cw != dis[cx][cy]) continue;
+		if (dis[cx][cy] != cw) continue;
 
 		for (int dir = 0; dir < 4; dir++) {
 			int nx = cx + dx[dir];

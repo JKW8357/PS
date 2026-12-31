@@ -18,12 +18,10 @@ int main() {
         dp[i][0] = 1;
     }
 
-    for (int i = 2; i <= n - 1; i++)
-        for (int j = 2; j <= k; j++)
+    for (int i = 2; i <= n; i++)
+        for (int j = 2; j <= min(k, i / 2); j++)
             dp[i][j] = (dp[i - 1][j] + dp[i - 2][j - 1]) % MOD;
-    
-    dp[n][k] = (dp[n - 1][k] + dp[n - 3][k - 1]) % MOD;
+
     cout << dp[n][k] << '\n';
-    
     return 0;
 }

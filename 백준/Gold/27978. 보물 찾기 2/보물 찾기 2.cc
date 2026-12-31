@@ -18,7 +18,7 @@ int bfs01() {
 
 	while (!dq.empty()) {
 		auto [cw, cx, cy] = dq.front(); dq.pop_front();
-		if (cw != dis[cx][cy]) continue;
+		if (dis[cx][cy] != cw) continue;
 
 		for (int dir = 0; dir < 8; dir++) {
 			int nx = cx + dx[dir];

@@ -25,7 +25,7 @@ int bfs01() {
 			if (nx < 0 || nx >= n || ny < 0 || ny >= m) continue;
 
 			int cost = (board[nx][ny] - '0');
-			int nw = dis[cx][cy] + cost;
+			int nw = cw + cost;
 			if (dis[nx][ny] <= nw) continue;
 
 			dis[nx][ny] = nw;

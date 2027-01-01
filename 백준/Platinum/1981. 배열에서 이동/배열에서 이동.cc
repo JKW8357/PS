@@ -52,6 +52,7 @@ int main() {
     while (l <= r && r <= MX) {
         if (check(l, r)) {
             ans = min(ans, r - l);
+            if (ans == 0) break;
             l++;
         }
         else r++;

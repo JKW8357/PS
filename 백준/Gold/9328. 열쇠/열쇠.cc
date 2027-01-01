@@ -22,29 +22,28 @@ int bfs() {
         for (int dir = 0; dir < 4; dir++) {
             int nx = cx + dx[dir];
             int ny = cy + dy[dir];
-
             if (nx < 0 || nx >= h + 2 || ny < 0 || ny >= w + 2) continue;
-            if (vis[nx][ny] || board[nx][ny] == '*') continue;
 
-            if (board[nx][ny] == '$') res++;
+            char nxt = board[nx][ny];
 
-            if (board[nx][ny] >= 'A' && board[nx][ny] <= 'Z') {
-                int key = board[nx][ny] - 'A';
-                doors[key].push_back({ nx, ny });
-                if (keys[key]) {
-                    for (auto& [x, y] : doors[key]) board[x][y] = '.';
-                    doors[key].clear();
+            if (vis[nx][ny] || nxt == '*') continue;
+
+            if (nxt == '$') res++;
+
+            if (nxt >= 'A' && nxt <= 'Z') {
+                int key = nxt - 'A';
+                if (!keys[key]) {
+                    doors[key].push_back({ nx, ny });
+                    vis[nx][ny] = true;
+                    continue;
                 }
-                else continue;
             }
 
-            if (board[nx][ny] >= 'a' && board[nx][ny] <= 'z') {
-                int key = board[nx][ny] - 'a';
+            if (nxt >= 'a' && nxt <= 'z') {
+                int key = nxt - 'a';
                 keys[key] = true;
-                for (auto& [x, y] : doors[key]) {
-                    q.push({ x, y });
-                    vis[x][y] = true;
-                }
+                for (auto& [x, y] : doors[key]) q.push({ x, y });
+                doors[key].clear();
             }
 
             q.push({ nx, ny });

@@ -26,10 +26,7 @@ int bfs() {
             if (nx < 0 || nx >= h + 2 || ny < 0 || ny >= w + 2) continue;
             if (vis[nx][ny] || board[nx][ny] == '*') continue;
 
-            if (board[nx][ny] == '$') {
-                board[nx][ny] = '.';
-                res++;
-            }
+            if (board[nx][ny] == '$') res++;
 
             if (board[nx][ny] >= 'A' && board[nx][ny] <= 'Z') {
                 int key = board[nx][ny] - 'A';
@@ -44,7 +41,6 @@ int bfs() {
             if (board[nx][ny] >= 'a' && board[nx][ny] <= 'z') {
                 int key = board[nx][ny] - 'a';
                 keys[key] = true;
-                board[nx][ny] = '.';
                 for (auto& [x, y] : doors[key]) {
                     q.push({ x, y });
                     vis[x][y] = true;
@@ -53,6 +49,7 @@ int bfs() {
 
             q.push({ nx, ny });
             vis[nx][ny] = true;
+            board[nx][ny] = '.';
         }
     }
 

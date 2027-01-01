@@ -26,8 +26,8 @@ int bfs(int& keys) {
 
             char nxt = board[nx][ny];
             if (vis[nx][ny] || nxt == '*') continue;
-            if (nxt >= 'A' && nxt <= 'Z' && !(keys & (1 << nxt - 'A'))) continue;
-            if (nxt >= 'a' && nxt <= 'z') keys |= (1 << nxt - 'a');
+            if (nxt >= 'A' && nxt <= 'Z' && !(keys & (1 << (nxt - 'A')))) continue;
+            if (nxt >= 'a' && nxt <= 'z') keys |= (1 << (nxt - 'a'));
             if (nxt == '$') res++;
 
             q.push({ nx, ny });
